@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Theodore's Bedtime</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div id="app">
+        <!-- Progress Bar -->
+        <div class="progress-container">
+            <div class="progress-bar" id="progressBar"></div>
+            <div class="progress-text" id="progressText">Step 1 of 9</div>
+        </div>
+
+        <!-- Main Content Area -->
+        <div class="content-container" id="contentContainer">
+            <!-- Steps will be dynamically inserted here -->
+        </div>
+
+        <!-- Navigation -->
+        <div class="nav-container">
+            <button id="prevBtn" class="nav-btn" style="visibility: hidden;">← Back</button>
+            <button id="nextBtn" class="nav-btn nav-btn-primary">Next →</button>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
