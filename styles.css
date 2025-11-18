@@ -8,14 +8,14 @@ body {
     font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
     background-color: #1a1a2e;
     color: #ffffff;
-    height: 100vh;
-    overflow: hidden;
+    min-height: 100vh;
+    overflow-x: hidden;
 }
 
 #app {
     display: flex;
     flex-direction: column;
-    height: 100vh;
+    min-height: 100vh;
     max-width: 800px;
     margin: 0 auto;
 }
@@ -25,6 +25,9 @@ body {
     background-color: #16213e;
     padding: 20px;
     text-align: center;
+    position: sticky;
+    top: 0;
+    z-index: 100;
 }
 
 .progress-bar {
@@ -56,12 +59,12 @@ body {
 
 /* Content Container */
 .content-container {
-    flex: 1;
     display: flex;
     align-items: center;
     justify-content: center;
-    padding: 40px;
+    padding: 40px 20px;
     position: relative;
+    min-height: 400px;
 }
 
 .step {
@@ -202,7 +205,11 @@ body {
     display: flex;
     justify-content: space-between;
     padding: 30px;
+    padding-bottom: max(30px, env(safe-area-inset-bottom));
     background-color: #16213e;
+    position: sticky;
+    bottom: 0;
+    z-index: 100;
 }
 
 .nav-btn {
@@ -281,24 +288,109 @@ body {
 
 /* Responsive */
 @media (max-width: 768px) {
-    .step-title {
-        font-size: 2.5rem;
+    .progress-container {
+        padding: 15px;
     }
 
-    .step-description {
-        font-size: 1.2rem;
+    .progress-text {
+        font-size: 1rem;
+    }
+
+    .content-container {
+        padding: 20px 15px;
+        min-height: 300px;
     }
 
     .step-image {
-        height: 250px;
+        height: 180px;
+        max-width: 300px;
     }
 
-    .timer {
+    .step-image-placeholder {
         font-size: 3rem;
     }
 
+    .step-title {
+        font-size: 2rem;
+        margin-bottom: 10px;
+    }
+
+    .step-description {
+        font-size: 1.1rem;
+    }
+
+    .step-note {
+        font-size: 1rem;
+    }
+
+    .rule-item {
+        font-size: 1.1rem;
+        padding: 12px;
+    }
+
+    .timer {
+        font-size: 2.5rem;
+        margin: 20px 0;
+    }
+
+    .timer-btn {
+        padding: 12px 20px;
+        font-size: 1rem;
+        margin: 0 5px;
+    }
+
+    .nav-container {
+        padding: 15px;
+    }
+
     .nav-btn {
-        padding: 15px 30px;
+        padding: 15px 25px;
+        font-size: 1.1rem;
+    }
+
+    .completion-icon {
+        font-size: 5rem;
+    }
+
+    .completion-title {
+        font-size: 2.5rem;
+    }
+
+    .completion-message {
+        font-size: 1.3rem;
+    }
+
+    .restart-btn {
+        padding: 15px 35px;
         font-size: 1.2rem;
+    }
+}
+
+/* Extra small screens */
+@media (max-width: 480px) {
+    .step-image {
+        height: 150px;
+        max-width: 250px;
+    }
+
+    .step-image-placeholder {
+        font-size: 2.5rem;
+    }
+
+    .step-title {
+        font-size: 1.6rem;
+    }
+
+    .step-description {
+        font-size: 1rem;
+    }
+
+    .timer {
+        font-size: 2rem;
+    }
+
+    .nav-btn {
+        padding: 12px 20px;
+        font-size: 1rem;
     }
 }
